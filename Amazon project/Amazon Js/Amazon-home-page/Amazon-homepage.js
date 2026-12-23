@@ -1,11 +1,10 @@
 import { product } from "../Amazon data/Amazon-product.js";
 import { addcartbtn } from "./Amazon-add to cart button.js";
-import {formatcurrency} from "../Amazon-utils/Amazon-format-money.js";
-let html = '';
+import { formatcurrency } from "../Amazon-utils/Amazon-format-money.js";
+let html = "";
 
 function renderHtml(products) {
-  html += 
-  `<div class="main-div">
+  html += `<div class="main-div">
     <div class="main-div-img">
       <img
         src="${products.img}"
@@ -17,7 +16,7 @@ function renderHtml(products) {
     <div class="main-rating-div">
       <img
         class="main-rating-img-div"
-        src="../Amazon images/rating-${products.ratingstars}.Amazon.png"
+        src="./Amazon images/rating-${products.ratingstars}.Amazon.png"
       />
       <p class="main-rating-p1-div">${products.ratingno}</p>
     </div>
@@ -44,62 +43,85 @@ function renderHtml(products) {
     </select>
     <div class="main-addedcartbtn-message js-main-addedcartbtn-message" 
     data-product-id="${products.id}">
-      <img src="../Amazon images/checkmark.Amazon.png" /> Added
+      <img src="./Amazon images/checkmark.Amazon.png" /> Added
     </div>
     <button class="main-addcartbtn-div js-main-addcartbtn" data-product-id="${products.id}">Add to Cart</button>
   </div>`;
 }
 
-const searchInput = document.querySelector('.js-header-column2-input');
+const searchInput = document.querySelector(".js-header-column2-input");
 
-const searchButton = document.querySelector('.js-header-column2-button');
+const searchButton = document.querySelector(".js-header-column2-button");
 
-function searchProduct (){
-  html = '';
+const rightSideHeader = document.querySelector(".js-header-column1");
+
+const middleSideHeader = document.querySelector(".js-header-column2");
+
+const leftSideHeader = document.querySelector(".js-header-main-column3");
+
+function searchProduct() {
+  html = "";
   let addmatchingProduct = 0;
 
-  product.forEach(products => {
-
+  product.forEach((products) => {
     const inputValue = searchInput.value.toLowerCase();
 
-    const matchingProduct = products.keywords.some((keyword)=>{
-      return keyword.toLowerCase().includes(inputValue)
+    const matchingProduct = products.keywords.some((keyword) => {
+      return keyword.toLowerCase().includes(inputValue);
     });
 
-    if(matchingProduct){
+    if (matchingProduct) {
       renderHtml(products);
-      addmatchingProduct++
-    } ;
-  
-    document.querySelector('.js-maincontainer').innerHTML = html;
-    addcartbtn(
-      document.querySelectorAll('.js-main-addcartbtn')
-      );
-  })
+      addmatchingProduct++;
+    }
 
-  if(addmatchingProduct === 0 ){
-    document.querySelector('.js-maincontainer').innerHTML = 'No products matched your search.';
-  } 
-}
-
-function allProductRendering (){
-  product.forEach(products => {
-    renderHtml(products);
-    
+    document.querySelector(".js-maincontainer").innerHTML = html;
+    addcartbtn(document.querySelectorAll(".js-main-addcartbtn"));
   });
-  document.querySelector('.js-maincontainer').innerHTML = html;
-  addcartbtn(
-    document.querySelectorAll('.js-main-addcartbtn')
-    );
-}
-allProductRendering ();
 
- 
-searchButton.addEventListener('click', ()=>{
-  searchProduct ();
-});
-searchInput .addEventListener('keydown', (event)=>{
-  if(event.key === 'Enter'){
-    searchProduct ();
+  if (addmatchingProduct === 0) {
+    document.querySelector(".js-maincontainer").innerHTML =
+      "No products matched your search.";
   }
-})
+}
+
+function allProductRendering() {
+  product.forEach((products) => {
+    renderHtml(products);
+  });
+  document.querySelector(".js-maincontainer").innerHTML = html;
+  addcartbtn(document.querySelectorAll(".js-main-addcartbtn"));
+}
+allProductRendering();
+
+searchButton.addEventListener("click", () => {
+  searchProduct();
+  rightSideHeader.style.display = "block";
+  leftSideHeader.style.display = "flex";
+  searchInput.style.width = "90px";
+  middleSideHeader.style.marginLeft = "10px";
+  middleSideHeader.style.marginRight = "10px";
+});
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    if (screen.width <= 750) {
+      rightSideHeader.style.display = "block";
+      leftSideHeader.style.display = "flex";
+      searchInput.style.width = "90px";
+      middleSideHeader.style.marginLeft = "10px";
+      middleSideHeader.style.marginRight = "10px";
+    }
+    searchProduct();
+  }
+});
+
+if (screen.width <= 750) {
+  searchInput.addEventListener("click", () => {
+    rightSideHeader.style.display = "none";
+    leftSideHeader.style.display = "none";
+    searchInput.style.width = "300px";
+    middleSideHeader.style.marginLeft = "auto";
+    middleSideHeader.style.marginRight = "auto";
+  });
+}
+console.log(screen.width);

@@ -35,7 +35,7 @@ export function addcartbtn (addToCartBtn) {
 
         
         const addToCartMessage = (document.querySelectorAll(`.js-main-addedcartbtn-message`));
-        const Message = addToCartMessage.find(Message=> Number(Message.dataset.productId) === Number(button.dataset.productId));
+        const Message = addToCartMessage.find( Message => Number(Message.dataset.productId) === Number(button.dataset.productId));
         Message.style.opacity = `1`;
         setTimeout(() =>{
             Message.style.opacity = `0`;

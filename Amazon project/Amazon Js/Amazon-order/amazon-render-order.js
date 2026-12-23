@@ -105,7 +105,7 @@ function generateOrderHtml (){
                     js-Order-container-body-grid-proudctdetails-buy_again_btn" 
                     data-product-id="${Item.productId}"
                 >
-                    <img src="../Amazon images/buy-again-bttn-icon.png" />
+                    <img src="./Amazon images/buy-again-bttn-icon.png" />
                     Buy it again
                 </button>
                 </div>

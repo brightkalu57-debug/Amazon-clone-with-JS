@@ -107,7 +107,7 @@
     width: 160px;
   }
 }
-@media (max-width: 400) {
+@media (max-width: 400px) {
   .main-div-discription {
     height: 60px;
     margin-top: 20px;

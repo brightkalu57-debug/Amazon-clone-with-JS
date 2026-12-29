@@ -96,18 +96,21 @@ allProductRendering();
 
 searchButton.addEventListener("click", () => {
   searchProduct();
-  rightSideHeader.style.display = "block";
-  leftSideHeader.style.display = "flex";
-  searchInput.style.width = "90px";
-  middleSideHeader.style.marginLeft = "10px";
-  middleSideHeader.style.marginRight = "10px";
+
+  if (screen.width <= 750) {
+    rightSideHeader.style.display = "block";
+    leftSideHeader.style.display = "flex";
+    searchInput.style.width = "40px";
+    middleSideHeader.style.marginLeft = "10px";
+    middleSideHeader.style.marginRight = "10px";
+  }
 });
 searchInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     if (screen.width <= 750) {
       rightSideHeader.style.display = "block";
       leftSideHeader.style.display = "flex";
-      searchInput.style.width = "90px";
+      searchInput.style.width = "40px";
       middleSideHeader.style.marginLeft = "10px";
       middleSideHeader.style.marginRight = "10px";
     }
@@ -115,11 +118,19 @@ searchInput.addEventListener("keydown", (event) => {
   }
 });
 
-if (screen.width <= 750) {
+if (screen.width <= 750 && screen.width > 400) {
   searchInput.addEventListener("click", () => {
     rightSideHeader.style.display = "none";
     leftSideHeader.style.display = "none";
     searchInput.style.width = "300px";
+    middleSideHeader.style.marginLeft = "auto";
+    middleSideHeader.style.marginRight = "auto";
+  });
+} else if (screen.width <= 400) {
+  searchInput.addEventListener("click", () => {
+    rightSideHeader.style.display = "none";
+    leftSideHeader.style.display = "none";
+    searchInput.style.width = "270px";
     middleSideHeader.style.marginLeft = "auto";
     middleSideHeader.style.marginRight = "auto";
   });
